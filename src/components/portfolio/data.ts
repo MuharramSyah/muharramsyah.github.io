@@ -193,7 +193,15 @@ export const projects: Project[] = [
 
 export const timeline: TimelineItem[] = [
   {
-    period: "Sep 2025 – Present",
+    period: "May 2026 – Present",
+    role: "Lead AI Engineer",
+    company: "AppFuxion Consulting Indonesia",
+    location: "Jakarta, Indonesia",
+    summary:
+      "Leading the development and deployment of AGIS 3.0, a multi-service document intelligence and agentic AI platform; designed its agentic architecture and tuned vLLM serving of a 26B Mixture-of-Experts VLM on NVIDIA GB10 to raise output throughput 2.2x.",
+  },
+  {
+    period: "Sep 2025 – May 2026",
     role: "Senior Machine Learning Engineer",
     company: "AppFuxion Consulting Indonesia",
     location: "Jakarta, Indonesia",
