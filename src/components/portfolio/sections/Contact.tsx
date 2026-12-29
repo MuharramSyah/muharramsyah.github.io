@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useState } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useIsMobile } from "../hooks/useIsMobile";
 
@@ -19,6 +20,21 @@ export function Contact() {
   const isMobile = useIsMobile();
   const sectionPaddingY = isMobile ? "56px" : "80px";
   const aboutColumns = isMobile ? "1fr" : "1.4fr 1fr";
+
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const subject = encodeURIComponent(
+      `Portfolio inquiry from ${form.name.trim() || "someone"}`,
+    );
+    const body = encodeURIComponent(
+      `${form.message.trim()}\n\n— ${form.name.trim()}${
+        form.email.trim() ? ` (${form.email.trim()})` : ""
+      }`,
+    );
+    window.location.href = `mailto:muharramsyah19@gmail.com?subject=${subject}&body=${body}`;
+  };
 
   return (
     <motion.section
@@ -59,12 +75,28 @@ export function Contact() {
           <span style={{ color: "rgba(38,38,38,0.6)" }}>Jakarta, Indonesia</span>
         </div>
       </div>
-      <form style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-        <input type="text" placeholder="Name" style={inputStyle} />
-        <input type="email" placeholder="Email" style={inputStyle} />
+      <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+        <input
+          type="text"
+          placeholder="Name"
+          required
+          value={form.name}
+          onChange={(e) => setForm({ ...form, name: e.target.value })}
+          style={inputStyle}
+        />
+        <input
+          type="email"
+          placeholder="Email"
+          value={form.email}
+          onChange={(e) => setForm({ ...form, email: e.target.value })}
+          style={inputStyle}
+        />
         <textarea
           placeholder="Message"
           rows={4}
+          required
+          value={form.message}
+          onChange={(e) => setForm({ ...form, message: e.target.value })}
           style={{ ...inputStyle, resize: "none" }}
         />
         <motion.button
