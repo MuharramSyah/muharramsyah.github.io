@@ -7,6 +7,7 @@ import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
 import { colors, container, spacing, typography } from "@/config";
 import { useIsMobile } from "./hooks/useIsMobile";
 import { About } from "./sections/About";
+import { Certifications } from "./sections/Certifications";
 import { Contact } from "./sections/Contact";
 import { Experience } from "./sections/Experience";
 import { FooterBar } from "./sections/FooterBar";
@@ -14,6 +15,7 @@ import { Hero } from "./sections/Hero";
 import { SideNav } from "./sections/SideNav";
 import { Skills } from "./sections/Skills";
 import { Stack } from "./sections/Stack";
+import { Stats } from "./sections/Stats";
 import { Work } from "./sections/Work";
 
 const rootStyle: CSSProperties = {
@@ -72,11 +74,13 @@ export default function Portfolio() {
         }}
       >
         <Hero heroOpacity={heroOpacity} />
+        <Stats />
         <About />
         <Stack />
         <Work />
         <Experience />
         <Skills />
+        <Certifications />
         <Contact />
         <FooterBar />
       </div>

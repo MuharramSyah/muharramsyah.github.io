@@ -4,7 +4,7 @@ import { site } from "@/config";
 import "@/styles/global.css";
 
 const ogDescription =
-  "Lead AI Engineer building VLM serving, document intelligence, and multi-node GPU inference.";
+  "Lead AI Engineer building vision-language models, document intelligence, and computer vision systems.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://muharramsyah.github.io"),

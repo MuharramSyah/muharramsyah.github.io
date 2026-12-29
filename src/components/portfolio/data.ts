@@ -1,4 +1,10 @@
-import type { Project, SkillGroup, StackGroup, TimelineItem } from "./types";
+import type {
+  Certification,
+  Project,
+  SkillGroup,
+  StackGroup,
+  TimelineItem,
+} from "./types";
 
 export function projectSlug(title: string) {
   return title
@@ -372,4 +378,51 @@ export const MARQUEE_KEYWORDS = [
   "NCCL",
   "Kafka",
   "Object Detection",
+];
+
+export const certifications: Certification[] = [
+  {
+    name: "Microsoft Certified: Azure AI Engineer Associate",
+    issuer: "Microsoft",
+    issued: "Mar 2022",
+    expired: "Mar 2023",
+    credentialUrl:
+      "https://www.credly.com/badges/982c5a7f-6a97-4ae5-b8f5-32aa0fafff0d",
+  },
+  {
+    name: "Microsoft Certified: Azure AI Fundamentals",
+    issuer: "Microsoft",
+    issued: "Mar 2022",
+    credentialUrl:
+      "https://www.credly.com/badges/8789f3d6-0ee1-4347-a58c-4730400127aa",
+  },
+  {
+    name: "TensorFlow Developer Certificate",
+    issuer: "TensorFlow Certificate Program",
+    issued: "Mar 2021",
+    expired: "Mar 2024",
+    credentialUrl:
+      "https://www.credential.net/d46476fd-a1d4-4f9a-8f20-7b72b523f97e",
+  },
+  {
+    name: "ArcGIS Developer Foundation 2201",
+    issuer: "Esri",
+    issued: "Mar 2023",
+    credentialUrl:
+      "https://www.credly.com/badges/b606772d-64a1-4b46-a36a-a58c3665e560",
+  },
+  {
+    name: "PCAP – Certified Associate in Python Programming",
+    issuer: "OpenEDG Python Institute",
+    issued: "Mar 2021",
+    credentialUrl:
+      "https://www.credly.com/badges/42562aa8-c20b-4df9-85bc-00d6dc703ef9",
+  },
+  {
+    name: "Architecting with Google Cloud Platform (Specialization)",
+    issuer: "Coursera",
+    issued: "Nov 2019",
+    credentialUrl:
+      "https://www.coursera.org/account/accomplishments/specialization/QRXJQZ45BTAM",
+  },
 ];

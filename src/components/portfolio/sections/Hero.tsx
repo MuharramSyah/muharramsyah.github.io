@@ -90,8 +90,9 @@ export function Hero({ heroOpacity }: Props) {
               color: "rgba(38,38,38,0.75)",
             }}
           >
-            I build machine learning systems — from generative AI platforms to computer
-            vision pipelines — with a focus on reliability and real-world impact.
+            I build production ML systems — from vision-language models and document
+            intelligence to computer vision pipelines — with a focus on reliability and
+            real-world impact.
           </p>
         </FadeUp>
         <FadeUp delay={0.8} y={12}>

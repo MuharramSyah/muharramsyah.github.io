@@ -3,7 +3,7 @@ export const site = {
   role: "Machine Learning Engineer",
   location: "Jakarta, Indonesia",
   tagline:
-    "I build machine learning systems — from generative AI platforms to computer vision pipelines — with a focus on reliability and real-world impact.",
+    "I build production ML systems — from vision-language models and document intelligence to computer vision pipelines — with a focus on reliability and real-world impact.",
   email: "muharramsyah19@gmail.com",
   phone: "+62 813 6198 4557",
   phoneRaw: "+6281361984557",

@@ -26,5 +26,20 @@ export type TimelineItem = {
 export type StackGroup = { label: string; items: string };
 export type SkillGroup = { label: string; items: string[] };
 
-export const SECTION_IDS = ["about", "work", "experience", "skills", "contact"] as const;
+export type Certification = {
+  name: string;
+  issuer: string;
+  issued: string;
+  expired?: string;
+  credentialUrl?: string;
+};
+
+export const SECTION_IDS = [
+  "about",
+  "work",
+  "experience",
+  "skills",
+  "certifications",
+  "contact",
+] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
