@@ -21,11 +21,40 @@ export const projects: Project[] = [
     stack: ['AI / ML', 'Full Stack', 'Web App'],
   },
   {
-    title: "3-Node DGX Spark GB10 Cluster",
+    title: "Multi-Node GB10 Inference Cluster",
     year: "2026",
     tags: ["Infrastructure", "LLM Inference"],
     blurb:
-      "Deployed and tuned a 3-node Blackwell GB10 cluster with ConnectX-7 200GbE for VLM inference. Ran comparative tradeoff analysis across DP=3, TP, and PP configurations for 30–70B models, and debugged early-driver CUDA/NCCL issues on aarch64.",
+      "Designed and deployed a two-node NVIDIA GB10 (Grace Blackwell) inference cluster over dual-rail ConnectX-7 200GbE RDMA, serving vision-language models with multi-node tensor-parallel vLLM for the AGIS document-intelligence platform. On real documents, Gemma 4 31B (TP=2) scaled throughput ~6x (17→106 tok/s) from 1 to 8 concurrent requests at 100% success — about 510 documents per hour.",
+    overview:
+      "A two-node LLM inference cluster built from two ASUS Ascent GX10 systems (NVIDIA GB10 Grace Blackwell, 128 GB unified memory, aarch64), linked directly over ConnectX-7 200 GbE and running a single vLLM server whose model is split across both nodes with tensor parallelism — serving vision-language models for the AGIS document-intelligence platform under SSH-only access.\n\n" +
+      "Scope & Responsibilities\n\n" +
+      "- Cluster networking: brought up dual-rail ConnectX-7 200 GbE (RoCE) with static IPs and MTU 9000 via netplan, using rollback-safe procedures so remote SSH access was never lost.\n\n" +
+      "- Interconnect validation: verified the links with jumbo-frame ping and nccl-tests (all_reduce_perf) to confirm NCCL ran over RDMA rather than TCP.\n\n" +
+      "- Multi-node vLLM: authored Docker Compose for 2-node tensor parallelism (headless worker, per-interface NCCL tuning, host networking, digest-pinned images) behind one OpenAI-compatible endpoint.\n\n" +
+      "- Topology selection: compared tensor, data, and expert parallelism for dense and MoE models against latency or throughput targets.\n\n" +
+      "- Model evaluation: tested Qwen3.6-35B-A3B-FP8, Gemma 4 31B, Nemotron 3 Nano Omni, Nemotron 3.5 Super VL, and Qwen4-35B-A3B-FP8, and evaluated FP8/NVFP4 checkpoints and MTP speculative decoding.\n\n" +
+      "- Benchmarking & accuracy: built in-house tooling to measure extraction speed and accuracy on real AGIS documents.\n\n" +
+      "- Documentation: wrote an end-to-end runbook from cabling to running model, with a 17-case troubleshooting table.\n\n" +
+      "Key Results\n\n" +
+      "- Gemma 4 31B (TP=2) throughput scaled ~6x — from 17.4 to 106.4 tok/s — as concurrency rose from 1 to 8 requests, at 100% success and roughly 510 documents per hour.\n\n" +
+      "- Both ConnectX-7 rails ran at 200 Gb/s with MTU 9000 and ~1 ms jumbo-frame ping latency, and held across reboots.\n\n" +
+      "- Tensor parallelism split model weights evenly across nodes: 17.4 GiB per node from a 34.89 GiB checkpoint.\n\n" +
+      "- Benchmarking on real documents surfaced issues hidden in the averages: prefix-cache-inflated TTFT (~0.4 s reported vs ~2.4 s real), JSON output truncated at the 1,024-token limit, and a max-num-seqs capacity cap.\n\n" +
+      "Impact\n\n" +
+      "Model and topology decisions for AGIS were grounded in real document workloads rather than public benchmarks, backed by a reusable runbook and benchmarking tools (vbench, veval) the team can use to repeat the setup and compare models.",
+    stack: [
+      "vLLM",
+      "NVIDIA GB10 / Grace Blackwell",
+      "ConnectX-7 200GbE",
+      "RDMA / RoCE",
+      "NCCL",
+      "Tensor Parallelism",
+      "FP8 / NVFP4",
+      "Docker Compose",
+      "netplan",
+      "aarch64",
+    ],
     image: "/assets/images/DGX-spark-cluster.png",
   },
   {
@@ -69,8 +98,8 @@ export const projects: Project[] = [
     overview: "This project aims to modernize Customer Care Management (CCM) by leveraging cloud infrastructure and Generative AI to automate call processing, analyze customer interactions, and turn support operations into a sales-driving channel\n\n" +
         "Problem & Strategic Goal\n\n" +
         "\nTransform Customer Care Management (CCM) from a traditional post-sales support line into an active sales channel, while resolving complex KIP structures and managing Auto-KIP classification challenges.\n" +
-        "\nApproach: Implement an AI & Analytics framework integrating SCV data, network signals, and GenAI across three implementation phases (Phase 1: CX Dashboard & Chatbot, Phase 2: Auto-KIP & Summarization, Phase 3: Live Call Analysis & Smart IVR)." +
-        "\nSolutions & Technical Tools: \n" +
+        "\nApproach: Implement an AI & Analytics framework integrating SCV data, network signals, and GenAI across three implementation phases (Phase 1: CX Dashboard & Chatbot, Phase 2: Auto-KIP & Summarization, Phase 3: Live Call Analysis & Smart IVR).\n" +
+        "\n\nSolutions & Technical Tools: \n" +
         "\n - Audio Transcription: Process customer-agent conversation audio using AWS Lambda, Amazon SNS, and OpenAI Whisper (Post Voice2Text).  \n" +
         "\n - Sentiment Analysis & Summarization: Leverage GenAI and NLP to calculate customer satisfaction, analyze sentiment, and automatically summarize interactions.  \n" +
         "\n - Classification & Evaluation: Execute multi-level predictive Auto-KIP classification and evaluate agent performance scores. \n" +
@@ -130,8 +159,8 @@ export const projects: Project[] = [
         "\nCritic-Free Reinforcement Learning: Employs Group Relative Policy Optimization (GRPO) via HF Transformers to evaluate group outputs relatively, eliminating the memory-heavy Critic model.\n" +
         "\nRule-Based Reward Alignment: Uses strict programmatic functions (format checking and deterministic code/math verification) to steer the model’s logical behavior. \n\n" +
         "\nExpected Outcomes\n" +
-        "\nHigh-Accuracy Sub-Model: Achieves reasoning proficiency on domain-specific logic tasks that closely matches the performance of the giant Teacher Model.50% \n" +
-        "\nVRAM Savings: Lowers training hardware barriers, enabling efficient multi-turn reinforcement learning on standard enterprise or mid-tier consumer GPUs via LoRA/QLoRA.\n" +
+        "\nHigh-Accuracy Sub-Model: Achieves reasoning proficiency on domain-specific logic tasks that closely matches the performance of the giant Teacher Model. \n" +
+        "\n50% VRAM Savings: Lowers training hardware barriers, enabling efficient multi-turn reinforcement learning on standard enterprise or mid-tier consumer GPUs via LoRA/QLoRA.\n" +
         "\nProduction-Ready Latency: Drastically slashes time-to-first-token and overall inference latency, providing the speed required for real-time applications.",
     stack: [
       "Unsloth",
@@ -179,15 +208,63 @@ export const projects: Project[] = [
     year: "2022",
     tags: ["Computer Vision", "Anomaly Detection"],
     blurb:
-      "[Problem] → [Approach] → [Result — describe the detection pipeline and deployment context.]",
+      "Deployed a real-time traffic incident risk prediction system using YOLOv4 and the NVIDIA DeepStream SDK over live CCTV feeds. By flagging road anomalies as they happen, the system sped up incident response and cut handling time — improving public safety outcomes on Indonesian highways.",
     image: "/assets/images/anomaly-detection.png",
+  },
+  {
+    title: "Oil Palm Ripeness Grading",
+    year: "2022",
+    tags: ["Computer Vision", "Agriculture"],
+    blurb:
+      "Automated ripeness grading of oil-palm fresh fruit bunches with MaskRCNN and TensorFlow Lite, replacing slow, subjective manual assessment. GIS-integrated for efficient field work — determining the right harvest time to improve palm-oil quality, raise harvest efficiency, and reduce waste.",
+    image: "/assets/images/oil-palm-ripeness-grading.jpg",
+    stack: [
+      "Object Detection",
+      "MaskRCNN",
+      "TensorFlow Lite",
+      "Keras",
+      "OpenCV",
+      "ArcGIS Dashboard",
+    ],
+  },
+  {
+    title: "Location Insights from Unstructured Text",
+    year: "2021",
+    tags: ["NLP", "Geospatial"],
+    blurb:
+      "Built an NLP pipeline that extracts crime and natural-disaster events — location, time, event type, actors — from X.com (formerly Twitter) posts, geocodes them, and streams them to a live operations dashboard. Gave insurers faster, spatially-aware risk assessment and shorter claim processing times.",
+    image: "/assets/images/location-insights-from-unstructured-text.jpg",
+    stack: [
+      "NLP",
+      "spaCy",
+      "ArcGIS Notebooks",
+      "ArcGIS API for Python",
+      "ArcGIS Online",
+      "Geocoding",
+    ],
   },
   {
     title: "Forest Fire Detection",
     year: "2021",
     tags: ["Computer Vision", "Early Warning"],
     blurb:
-      "[Problem] → [Approach] → [Result — describe the detection system and its real-world use.]",
+      "Built an early-warning system using Sentinel Hub satellite imagery and PyTorch to identify wildfire risks in real time. The pipeline surfaced high-risk zones early, enabling authorities to take preventive action before fires could spread.",
+    image: "/assets/images/forest-fire-detection.jpg",
+  },
+  {
+    title: "Wellbore Failure Detection",
+    year: "2020",
+    tags: ["Computer Vision", "Oil & Gas"],
+    blurb:
+      "Designed a computer-vision model that links the sphericity and roundness of drilling ditch cuttings to wellbore failure types, identifying drilling risks early — before wireline logging is available — and surfacing each failure as spatial data on a live dashboard to prevent costly broken equipment.",
+    image: "/assets/images/wellbore-failure-detection.jpg",
+    stack: [
+      "Computer Vision",
+      "Image Processing",
+      "ArcGIS Pro",
+      "Image Analyst",
+      "ArcGIS Dashboard",
+    ],
   },
 ];
 
@@ -246,20 +323,22 @@ export const stackGroups: StackGroup[] = [
   {
     label: "Modeling & Research",
     items:
-      "PyTorch · Hugging Face Transformers · Qwen3-VL / Qwen3.6 · Deformable-DETR · all-MiniLM-l6-v2 · Qwen-AgentWorld · Fine-tuning, quantization (FP8/NVFP4), Distillation",
+      "PyTorch · TensorFlow · Hugging Face Transformers · Qwen3-VL / Qwen2.5 · YOLO · MaskRCNN · Deformable-DETR · PaddleOCR · Unsloth · Fine-tuning, quantization (FP8/NVFP4), distillation · Speculative decoding",
   },
   {
     label: "Serving & Orchestration",
-    items: "vLLM · FastAPI · Celery · Redis · Dify / Graphon workflow engines",
+    items:
+      "vLLM · TensorRT · NVIDIA DeepStream · LangChain / LangGraph · FastAPI · Celery · Redis · Dify / n8n · Claude Code SDK",
   },
   {
     label: "Data & Retrieval",
-    items: "PostgreSQL · ChromaDB · Memgraph · MinIO / RustFS · Kafka · PyMuPDF",
+    items:
+      "PostgreSQL · PostGIS · ChromaDB · Memgraph · MinIO / RustFS · Kafka · RAG · Document intelligence (OCR, layout, tables) · PyMuPDF",
   },
   {
     label: "Infrastructure",
     items:
-      "NVIDIA GB10 / DGX Spark (Blackwell, aarch64) · Multi-GPU H200 / A40 · Docker / Podman · CDI GPU passthrough · ConnectX-7 200GbE · NCCL / distributed inference",
+      "NVIDIA GB10 / DGX Spark (Blackwell, aarch64) · Multi-GPU H200 / A40 · AWS SageMaker / Lambda / ECR · Azure ML · Docker / Podman · Kubernetes · CI/CD · MLflow · ConnectX-7 200GbE · NCCL / distributed inference",
   },
 ];
 
@@ -285,6 +364,10 @@ export const MARQUEE_KEYWORDS = [
   "Qwen3-VL",
   "DGX Spark",
   "Distillation",
+  "RAG",
+  "LangGraph",
+  "PaddleOCR",
+  "Document Intelligence",
   "Text-to-SQL",
   "NCCL",
   "Kafka",

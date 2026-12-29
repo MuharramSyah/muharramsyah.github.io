@@ -115,7 +115,7 @@ export function Hero({ heroOpacity }: Props) {
         </FadeUp>
         <FadeUp delay={0.95} y={12}>
           <motion.a
-            href="/cv/Muharramsyah_CV_2026-02.pdf"
+            href="/cv/Muharramsyah_CV_2026-12.pdf"
             download
             target="_blank"
             rel="noopener noreferrer"

@@ -11,6 +11,6 @@ export const site = {
     linkedin: "https://linkedin.com/in/muharram-syah",
     github: "https://github.com/muharram-syah",
   },
-  resume: "/cv/Muharramsyah_CV_2026-02.pdf",
+  resume: "/cv/Muharramsyah_CV_2026-12.pdf",
   portrait: "/assets/images/portrait_photo.jpg",
 };
